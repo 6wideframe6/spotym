@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>spotym</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="wrap">
+    <h1>spotym</h1>
+
+    <label class="field">
+      <span>browse on rym</span>
+      <input id="query" type="text" placeholder="e.g. britney spears in rainbows" autofocus />
+    </label>
+
+    <div id="spotifyInfo" class="spotify-info" hidden></div>
+
+    <div class="row">
+      <button id="searchBtn">search on rym</button>
+      <button id="spotifyBtn" class="secondary" title="take artist and release from opened spoti tab">from spotify</button>
+    </div>
+
+    <div class="row row-second">
+      <button id="openSearchBtn" class="secondary">open rym browser</button>
+      <button id="clearBtn" class="ghost">clear</button>
+    </div>
+
+    <p id="status" class="status" hidden></p>
+    <section id="results" class="results" aria-live="polite" hidden></section>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

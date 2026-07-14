@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "name": "spotym",
+  "version": "0.0.0",
+  "description": "take the opened spotify release and browse it on rym with comfort",
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://rateyourmusic.com/*",
+    "https://*.rateyourmusic.com/*",
+    "https://open.spotify.com/*"
+  ],
+  "action": {
+    "default_title": "search album on rym",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "service_worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://rateyourmusic.com/*",
+        "https://*.rateyourmusic.com/*"
+      ],
+      "js": [
+        "rym_page.js"
+      ],
+      "css": [
+        "rym_panel.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://open.spotify.com/*"
+      ],
+      "js": [
+        "spotify_page.js"
+      ],
+      "css": [
+        "rym_panel.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "open-rym-helper": {
+      "suggested_key": {
+        "default": "Alt+R"
+      },
+      "description": "toggle spotym"
+    }
+  }
+}
